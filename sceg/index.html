@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>SCEG — Smart Campus Energy Guardian</title>
+    <meta name="description" content="Futuristic real-time IoT energy monitoring, AI anomaly detection, and predictive analytics for sustainable campuses.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<canvas id="particles-bg"></canvas>
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<!-- NAV -->
+<nav class="nav">
+    <a class="nav-brand" href="#"><span class="nav-logo">⚡</span><span class="nav-name">SCEG</span><span class="nav-tag">FUTURISTIC</span></a>
+    <div class="nav-links">
+        <a href="#overview" class="active">Overview</a><a href="#analytics">Analytics</a><a href="#rooms-sec">Rooms</a>
+        <a href="#alerts-sec">Alerts</a><a href="#sust-sec">Sustainability</a><a href="#arch-sec">Architecture</a>
+    </div>
+    <div class="nav-live"><div class="nav-pulse"></div><span id="nav-time">Live</span></div>
+</nav>
+
+<main><div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero fu">
+        <div class="scanline"></div>
+        <h1>SMART CAMPUS<br>ENERGY GUARDIAN</h1>
+        <p class="hero-sub">Real-time IoT · AI Anomaly Detection · Predictive Analytics · Sustainability</p>
+        <div class="hero-badges">
+            <span class="hb">🟢 System Online</span>
+            <span class="hb hb-b">📡 <span id="sc">127</span> Sensors</span>
+            <span class="hb hb-p">🧠 AI Models Active</span>
+            <span class="hb">🔄 Auto-Refresh 5s</span>
+        </div>
+    </section>
+
+    <!-- WEATHER -->
+    <section class="sec fu d1">
+        <div class="sh"><span class="sh-i">🌤️</span><span class="sh-t">CAMPUS WEATHER</span></div>
+        <div class="ww" id="ww"></div>
+    </section>
+
+    <!-- KPI -->
+    <section id="overview" class="sec fu d1">
+        <div class="sh"><span class="sh-i">📊</span><span class="sh-t">CAMPUS OVERVIEW</span><span class="sh-b">REAL-TIME</span></div>
+        <div class="g g6" id="kpi"></div>
+    </section>
+
+    <!-- EFFICIENCY RING -->
+    <section class="sec fu d2">
+        <div class="g g3">
+            <div class="c c-g" style="text-align:center;padding:2rem">
+                <div class="ml" style="margin-bottom:12px">ENERGY EFFICIENCY</div>
+                <div class="pr">
+                    <svg width="120" height="120"><circle cx="60" cy="60" r="40" stroke="rgba(255,255,255,0.04)" stroke-width="8" fill="none"/>
+                    <circle id="eff-ring" cx="60" cy="60" r="40" stroke="var(--neon)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="0 251"/></svg>
+                    <div class="pr-val" id="eff-val">0%</div>
+                </div>
+            </div>
+            <div class="c c-b" style="text-align:center;padding:2rem">
+                <div class="ml" style="margin-bottom:12px">SYSTEM UPTIME</div>
+                <div class="pr">
+                    <svg width="120" height="120"><circle cx="60" cy="60" r="40" stroke="rgba(255,255,255,0.04)" stroke-width="8" fill="none"/>
+                    <circle cx="60" cy="60" r="40" stroke="var(--neon2)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="246 251"/></svg>
+                    <div class="pr-val">99.8%</div>
+                </div>
+            </div>
+            <div class="c c-p" style="text-align:center;padding:2rem">
+                <div class="ml" style="margin-bottom:12px">AI ACCURACY</div>
+                <div class="pr">
+                    <svg width="120" height="120"><circle cx="60" cy="60" r="40" stroke="rgba(255,255,255,0.04)" stroke-width="8" fill="none"/>
+                    <circle cx="60" cy="60" r="40" stroke="var(--p)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="238 251"/></svg>
+                    <div class="pr-val">94.7%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="sec fu d2">
+        <div class="sh"><span class="sh-i">🔄</span><span class="sh-t">DATA PIPELINE</span><span class="sh-b">STREAMING</span></div>
+        <div class="flow">
+            <div class="fs"><div class="fs-i">📡</div><div class="fs-l">IoT Sensors</div><div class="fs-s" id="fs1">127 devices</div></div>
+            <div class="fa">→</div>
+            <div class="fs"><div class="fs-i">📨</div><div class="fs-l">MQTT Queue</div><div class="fs-s" id="fs2">342 msg/s</div></div>
+            <div class="fa">→</div>
+            <div class="fs"><div class="fs-i">⚡</div><div class="fs-l">Pathway</div><div class="fs-s">Real-time</div></div>
+            <div class="fa">→</div>
+            <div class="fs"><div class="fs-i">🧠</div><div class="fs-l">AI/ML</div><div class="fs-s">Detection</div></div>
+            <div class="fa">→</div>
+            <div class="fs"><div class="fs-i">📊</div><div class="fs-l">Dashboard</div><div class="fs-s">Live</div></div>
+        </div>
+    </section>
+
+    <!-- POWER CHART -->
+    <section id="analytics" class="sec fu d3">
+        <div class="sh"><span class="sh-i">📈</span><span class="sh-t">POWER CONSUMPTION</span><span class="sh-b">LIVE</span></div>
+        <div class="cw"><canvas id="chPow" height="100"></canvas></div>
+    </section>
+
+    <!-- FORECAST + HOURLY -->
+    <section class="sec fu d3">
+        <div class="sh"><span class="sh-i">🔮</span><span class="sh-t">PREDICTIVE ANALYTICS</span><span class="sh-b">AI FORECAST</span></div>
+        <div class="g g2">
+            <div class="cw"><div class="cw-t">60-MIN POWER FORECAST</div><canvas id="chFor" height="130"></canvas></div>
+            <div class="cw"><div class="cw-t">24-HOUR PATTERN</div><canvas id="chHr" height="130"></canvas></div>
+        </div>
+    </section>
+
+    <!-- ROOM STATUS -->
+    <section id="rooms-sec" class="sec fu d4">
+        <div class="sh"><span class="sh-i">🏢</span><span class="sh-t">ROOM STATUS</span><span class="sh-b">15 ROOMS</span></div>
+        <div class="g g5" id="rooms"></div>
+    </section>
+
+    <!-- ANALYTICS CHARTS -->
+    <section class="sec fu d4">
+        <div class="sh"><span class="sh-i">📊</span><span class="sh-t">ENERGY ANALYTICS</span></div>
+        <div class="g g3">
+            <div class="cw"><div class="cw-t">POWER BY CATEGORY</div><canvas id="chDon" height="160"></canvas></div>
+            <div class="cw"><div class="cw-t">WEEKLY vs TARGET</div><canvas id="chWk" height="160"></canvas></div>
+            <div class="cw"><div class="cw-t">ANOMALY DETECTION</div><canvas id="chAn" height="160"></canvas></div>
+        </div>
+    </section>
+
+    <!-- ADVANCED ANALYTICS -->
+    <section class="sec fu d5">
+        <div class="sh"><span class="sh-i">🧠</span><span class="sh-t">ADVANCED AI ANALYTICS</span><span class="sh-b">ML MODELS</span></div>
+        <div class="g g2">
+            <div class="cw"><div class="cw-t">PERFORMANCE RADAR</div><canvas id="chRd" height="180"></canvas></div>
+            <div class="cw"><div class="cw-t">CONSUMPTION BY ZONE</div><canvas id="chPl" height="180"></canvas></div>
+        </div>
+    </section>
+
+    <!-- ENV MONITORING -->
+    <section class="sec fu">
+        <div class="sh"><span class="sh-i">🌡️</span><span class="sh-t">ENVIRONMENTAL MONITORING</span></div>
+        <div class="g g3">
+            <div class="cw"><div class="cw-t">TEMPERATURE (°C)</div><canvas id="chTp" height="140"></canvas></div>
+            <div class="cw"><div class="cw-t">HUMIDITY (%)</div><canvas id="chHm" height="140"></canvas></div>
+            <div class="cw"><div class="cw-t">CO₂ LEVELS (PPM)</div><canvas id="chCo" height="140"></canvas></div>
+        </div>
+    </section>
+
+    <!-- ALERTS + RECS -->
+    <section id="alerts-sec" class="sec fu">
+        <div class="g g2">
+            <div><div class="sh"><span class="sh-i">🚨</span><span class="sh-t">AI ANOMALY ALERTS</span><span class="sh-b" id="ac">6 ACTIVE</span></div>
+                <div class="c" id="al"></div></div>
+            <div><div class="sh"><span class="sh-i">💡</span><span class="sh-t">SMART RECOMMENDATIONS</span><span class="sh-b">AI POWERED</span></div>
+                <div class="c" id="rl"></div></div>
+        </div>
+    </section>
+
+    <!-- SUSTAINABILITY -->
+    <section id="sust-sec" class="sec fu">
+        <div class="sh"><span class="sh-i">🌱</span><span class="sh-t">SUSTAINABILITY IMPACT</span></div>
+        <div class="g g5" id="sust"></div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="arch-sec" class="sec fu">
+        <div class="sh"><span class="sh-i">🏗️</span><span class="sh-t">SYSTEM ARCHITECTURE</span></div>
+        <div class="g g4" id="arch"></div>
+    </section>
+
+    <!-- TECH -->
+    <section class="sec fu">
+        <div class="sh"><span class="sh-i">🛠️</span><span class="sh-t">TECHNOLOGY STACK</span></div>
+        <div class="g g4" id="tech" style="grid-template-columns:repeat(8,1fr)"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="ft">
+        <div class="ft-b">⚡ SMART CAMPUS ENERGY GUARDIAN</div>
+        <div class="ft-t">Making campuses smarter, greener, and more sustainable — one watt at a time. 🌍</div>
+        <div class="ft-t" style="margin-top:8px">Built with ❤️ for Hack For Green · 2026</div>
+    </footer>
+
+</div></main>
+<script src="app.js"></script>
+</body>
+</html>

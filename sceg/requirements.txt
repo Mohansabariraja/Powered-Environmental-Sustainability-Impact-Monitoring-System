@@ -2,7 +2,7 @@
 # Pin versions for reproducible builds
 
 # Core Python packages
-python>=3.8,<4.0
+
 
 # Async and networking
 asyncio
